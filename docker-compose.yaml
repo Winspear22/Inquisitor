@@ -1,0 +1,39 @@
+services:
+  ftp_server:
+    build:
+      context: ./docker/ftp_server
+    container_name: ftp_server
+    networks:
+      inquisitor_lan:
+        ipv4_address: 192.168.100.10
+
+  ftp_client:
+    build:
+      context: ./docker/ftp_client
+    container_name: ftp_client
+    depends_on:
+      - ftp_server
+    networks:
+      inquisitor_lan:
+        ipv4_address: 192.168.100.20
+
+  attacker:
+    build:
+      context: .
+      dockerfile: docker/attacker/Dockerfile
+    container_name: attacker
+    cap_add:
+      - NET_RAW
+    depends_on:
+      - ftp_server
+      - ftp_client
+    networks:
+      inquisitor_lan:
+        ipv4_address: 192.168.100.30
+
+networks:
+  inquisitor_lan:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.100.0/24
