@@ -6,7 +6,7 @@
 #    By: adnen <adnen@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/06/28 15:13:50 by adnen             #+#    #+#              #
-#    Updated: 2026/06/28 15:53:46 by adnen            ###   ########.fr        #
+#    Updated: 2026/06/28 16:18:16 by adnen            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,8 +28,9 @@ RUN adduser --disabled-password --gecos "" user1 && \
 # Empêche l'accès shell (Debian : usermod au lieu de chsh)
 RUN usermod -s /sbin/nologin user1
 
-# Configuration vsftpd minimale
-RUN echo "listen=YES"           >  /etc/vsftpd/vsftpd.conf && \
+# Crée le dossier de configuration AVANT d'écrire dedans
+RUN mkdir -p /etc/vsftpd && \
+    echo "listen=YES"           >  /etc/vsftpd/vsftpd.conf && \
     echo "anonymous_enable=NO"  >> /etc/vsftpd/vsftpd.conf && \
     echo "local_enable=YES"     >> /etc/vsftpd/vsftpd.conf && \
     echo "write_enable=YES"     >> /etc/vsftpd/vsftpd.conf && \
