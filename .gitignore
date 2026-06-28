@@ -1,0 +1,60 @@
+"# === Executable ===
+inquisitor
+
+# === Object files ===
+*.o
+obj/
+
+# === Libraries ===
+*.a
+*.so
+*.so.*
+
+# === Core dumps ===
+core
+*.core
+
+# === Editor / IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.*.swp
+
+# === macOS junk ===
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# === Log files ===
+*.log
+
+# === Docker ===
+# (volumes, secrets, etc.)
+docker-compose.override.yml
+
+# === Debug ===
+*.dSYM/
+
+# === Archives ===
+*.tar.gz
+*.zip
+*.rar
+
+# === pcap files ===
+*.pcap
+*.pcapng
+
+# === Temp / backup ===
+*.bak
+*.tmp
+*.temp
+*_backup
+
+# === Secrets ===
+.env
+*.env
+credentials.*
+secrets.*
+"
